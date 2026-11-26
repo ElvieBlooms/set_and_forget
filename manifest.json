@@ -1,0 +1,26 @@
+{
+  "id": "set_and_forget",
+  "name": "Set & Forget",
+  "version": "0.1.0",
+  "api": 3,
+  "entry": "main.lua",
+  "profile": "content",
+  "game_version": ">=0.0.0-dev <1.0.0",
+  "category": "GAMEPLAY",
+  "priority": 100,
+  "dependencies": [],
+  "optional_dependencies": [],
+  "conflicts": [],
+  "incompatible": [],
+  "games": [
+    "gen2",
+    "rse"
+  ],
+  "experimental": false,
+  "description": "Sets the Gen 2 and Gen 3 game clock from your device and skips the time and day questions.",
+  "permissions": [
+    "engine_internals"
+  ],
+  "author": "ElvieBlooms",
+  "github": "ElvieBlooms/set_and_forget"
+}

@@ -140,6 +140,20 @@ return function(mod)
     return ok
   end
 
+  -- The script runs `fadescreen FADE_TO_BLACK` before StartWallClock, and the
+  -- clock screen is what fades the field back in when it closes
+  -- (natives_clock.lua / natives_rs.lua openClock). Skipping the screen means
+  -- doing that fade ourselves, or the field stays black.
+  local function fadeFieldBackIn()
+    local Fade = engine("src.ui.game3.fade")
+    if not (Fade and Fade.begin and Fade.MODE) then return end
+    local ok, err = pcall(function()
+      if Fade.clear then Fade.clear() end
+      Fade.begin(Fade.MODE.FROM_BLACK, 1)
+    end)
+    if not ok then mod.log:warn("set_and_forget: fade-in failed: %s", tostring(err)) end
+  end
+
   if mod.generation == 3 then
     mod.hooks:wrap("script.command", function(next, ctx, name, row)
       if name == "special" and type(row) == "table" then
@@ -147,6 +161,7 @@ return function(mod)
         local okN, special = false, nil
         if Natives then okN, special = pcall(Natives.specialName, row.id or row[1]) end
         if okN and special == "StartWallClock" and setGen3Clock(gen3Session(ctx), false) then
+          fadeFieldBackIn()
           return false -- handled, no yield: the script carries on
         end
       end
